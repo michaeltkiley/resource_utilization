@@ -37,9 +37,13 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Fetch CBO output gap
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python3 scripts/00_fetch_cbo_gap.py
 
       - name: Build dashboard
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           python3 scripts/01_build_dashboard.py \
             --edo-file output_gap/edo/outputs/output_gap.csv \

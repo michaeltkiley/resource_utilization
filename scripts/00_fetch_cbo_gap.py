@@ -26,6 +26,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import os
 import requests
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -33,10 +34,30 @@ FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
 FRED_SERIES_PAGE_URL = "https://fred.stlouisfed.org/series/{series_id}"
 
 
-def fetch_series(series_id: str) -> dict:
+FRED_API_URL = "https://api.stlouisfed.org/fred/series/observations"
+FRED_SERIES_API_URL = "https://api.stlouisfed.org/fred/series"
+
+
+def fred_csv_text(series_id: str) -> str:
+    """Two-column CSV (date, value; '.' = missing) for one FRED series. With FRED_API_KEY set it comes from the keyed API, because
+    the no-key fredgraph.csv endpoint has answered HTTP 403 to GitHub's runners since Dec 2026; without a key, or if the API
+    fails, it comes from fredgraph.csv. Messages never include the API URL, which holds the key."""
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if key:
+        try:
+            r = requests.get(FRED_API_URL, params=dict(series_id=series_id, api_key=key, file_type="json"), timeout=60)
+            r.raise_for_status()
+            return f"date,{series_id}\n" + "".join(f"{o['date']},{o['value']}\n" for o in r.json()["observations"])
+        except Exception as e:
+            code = getattr(getattr(e, "response", None), "status_code", None)
+            print(f"FRED API failed for {series_id} ({code or type(e).__name__}); trying fredgraph.csv", file=sys.stderr)
     resp = requests.get(FRED_CSV_URL.format(series_id=series_id), timeout=30)
     resp.raise_for_status()
-    reader = csv.reader(io.StringIO(resp.text))
+    return resp.text
+
+
+def fetch_series(series_id: str) -> dict:
+    reader = csv.reader(io.StringIO(fred_csv_text(series_id)))
     next(reader)
     out = {}
     for row in reader:
@@ -51,9 +72,21 @@ def fetch_chain_dollar_reference_year(series_id: str) -> int:
     (e.g. "Billions of Chained 2017 Dollars" -> 2017). Raises if the
     expected units string isn't found, rather than guessing.
     """
-    resp = requests.get(FRED_SERIES_PAGE_URL.format(series_id=series_id), timeout=30)
-    resp.raise_for_status()
-    m = re.search(r"Billions of Chained (\d{4}) Dollars", resp.text)
+    text = None
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if key:  # the series' units string from the keyed API; the web page is the fallback
+        try:
+            r = requests.get(FRED_SERIES_API_URL, params=dict(series_id=series_id, api_key=key, file_type="json"), timeout=60)
+            r.raise_for_status()
+            text = r.json()["seriess"][0]["units"]
+        except Exception as e:
+            code = getattr(getattr(e, "response", None), "status_code", None)
+            print(f"FRED API series info failed for {series_id} ({code or type(e).__name__}); trying the FRED page", file=sys.stderr)
+    if text is None:
+        resp = requests.get(FRED_SERIES_PAGE_URL.format(series_id=series_id), timeout=30)
+        resp.raise_for_status()
+        text = resp.text
+    m = re.search(r"Billions of Chained (\d{4}) Dollars", text)
     if not m:
         raise ValueError(
             f"Couldn't find a 'Billions of Chained YYYY Dollars' units string on "
