@@ -193,7 +193,8 @@ def unemployment_outlook(pdfs: dict, monthly: list[tuple[str, float]]) -> dict:
                 "changes": [round(v, 4) for v in changes],
                 "levels": [round(m["start_rate"] + v, 4) for v in changes],
             })
-    return {"latest": {"date": monthly[-1][0], "value": monthly[-1][1]}, "rows": rows}
+    return {"latest": {"date": monthly[-1][0], "value": monthly[-1][1]},
+            "previous": {"date": monthly[-2][0], "value": monthly[-2][1]}, "rows": rows}
 
 
 def fetch_unemployment() -> list[tuple[str, float]]:

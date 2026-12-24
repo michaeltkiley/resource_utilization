@@ -35,6 +35,12 @@ def build(data, now):
     o = data["risk_outlook"]
     month = o["latest"]["date"][:7]
     out = [measure("unemployment_rate", "Unemployment rate", o["latest"]["value"], "percent", month, month, "official")]
+    out[0]["previous"] = {"value": o["previous"]["value"], "period": o["previous"]["date"][:7]}
+    current = next(r for r in o["rows"] if r["model"] == "nocredit" and r["horizon"] == "h4")   # starts from the newest quarter
+    q = quarter(current["start_date"])
+    entry = measure("unemployment_rate_quarter", "Unemployment rate, quarterly average", current["start_rate"], "percent", q, month,
+                    "official")
+    out.append({**entry, "months_in_quarter": current["months_in_start"]})
     for r in o["rows"]:
         h, m = r["horizon"], r["model"]
         start, target = quarter(r["start_date"]), quarter(r["target_date"])
@@ -50,6 +56,10 @@ def build(data, now):
             threshold = data["risk_pdfs"][h]["threshold"]
             entry = measure(f"prob_sharp_rise_{years}_{m}", f"Chance unemployment rises {threshold:.2f} points or more, {label}",
                             value, "probability", str(pd.Period(date, freq="Q") + (4 if h == "h4" else 12)), quarter(date), "model")
+            i = data["risk_dates"].index(date)
+            earlier = data[f"risk_prob_{m}_{h}"][i - 4] if i >= 4 else None
+            if earlier is not None:
+                entry["previous"] = {"value": earlier, "period": quarter(data["risk_dates"][i - 4])}
             out.append({**entry, "threshold_pp": threshold})
     for key, label in GAPS:
         q = quarter(data["dates"][-1])
