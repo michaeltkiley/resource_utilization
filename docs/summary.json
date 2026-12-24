@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tracker": "resource_utilization",
- "run_time": "2026-12-24T18:32:48+00:00",
+ "run_time": "2026-12-24T20:07:47+00:00",
  "status": "ok",
  "code_version": null,
  "measures": [
@@ -177,6 +177,43 @@
    "inputs_id": "3c40882e94eb5644",
    "source": "model",
    "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p50_q4_2027",
+   "label": "Unemployment rate, median for 2027 Q4, Full Model ex. Credit",
+   "value": 3.8027526227922523,
+   "unit": "percent",
+   "reference_period": "2026Q4",
+   "target_period": "2027Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "07f67c129ada86ab",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p50_q4_2028",
+   "label": "Unemployment rate, median for 2028 Q4, Full Model ex. Credit",
+   "value": 4.387756016515748,
+   "unit": "percent",
+   "reference_period": "2026Q4",
+   "target_period": "2028Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "f18f78d1a2f48adf",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unemployment_rate_q4",
+   "label": "Unemployment rate, latest full fourth quarter",
+   "value": 4.45,
+   "unit": "percent",
+   "reference_period": "2025-12",
+   "target_period": "2025Q4",
+   "data_through": "2025-12",
+   "inputs_id": "520e604505022fb2",
+   "source": "official",
+   "provenance": "as_published",
+   "months_in_quarter": 2
   },
   {
    "id": "prob_sharp_rise_1yr_full5",
