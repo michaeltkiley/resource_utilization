@@ -479,6 +479,18 @@
       <p class="asof" id="risk-asof-line">As of &mdash;</p>
     </div>
 
+    <section class="chart-card">
+      <div class="chart-head">
+        <div>
+          <div class="chart-title">Where the unemployment rate could be</div>
+          <div class="chart-caption" id="outlook-caption"></div>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="summary-table" id="risk-outlook-table"></table>
+      </div>
+    </section>
+
     <section class="stat-row" id="risk-stat-row"></section>
 
     <section class="chart-card">
@@ -1007,6 +1019,33 @@ function renderChart(svg, tooltip, dates, seriesData, opts) {
     if (priorIdx === null || values[priorIdx] === null || values[priorIdx] === undefined) return [];
     return [{ label: "vs. 1 yr ago", value: fmtProbDelta(values[lastIdx] - values[priorIdx]) }];
   }
+
+  // ---- unemployment-rate levels implied by the distributions ----
+  (function () {
+    const o = DATA.risk_outlook;
+    const [ly, lm] = o.latest.date.split("-").map(Number);
+    const month = new Date(Date.UTC(ly, lm - 1, 1)).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+    document.getElementById("outlook-caption").textContent =
+      "Latest reading: " + o.latest.value.toFixed(1) + "% in " + month +
+      ". Levels are quarterly averages: each model's starting rate plus its percentiles of the change, shown in parentheses (percentage points)";
+    const PCT = [[2, "Median"], [3, "80th percentile"], [4, "90th percentile"]];
+    const sign = v => Math.abs(v) < 0.05 ? "0.0" : (v > 0 ? "+" : "−") + Math.abs(v).toFixed(1);
+    // 1-year before 3-year; within each, the model with the more recent starting quarter first
+    const ordered = [...o.rows].sort((a, b) =>
+      a.horizon === b.horizon ? b.start_date.localeCompare(a.start_date) : (a.horizon === "h4" ? -1 : 1));
+    const rows = ordered.map(r => {
+      const m = MODEL_SERIES.find(s => s.key === r.model);
+      const partial = r.months_in_start < 3 ? " (" + r.months_in_start + " of 3 months)" : "";
+      return `<tr>
+        <td><span class="swatch" style="background:${m.color}"></span>${m.label}</td>
+        <td>${fmtQuarter(r.target_date)}</td>
+        ${PCT.map(([i]) => `<td>${r.levels[i].toFixed(1)}% (${sign(r.changes[i])})</td>`).join("")}
+        <td>${r.start_rate.toFixed(1)}% in ${fmtQuarter(r.start_date)}${partial}</td>
+      </tr>`;
+    }).join("");
+    document.getElementById("risk-outlook-table").innerHTML =
+      `<thead><tr><th>Model</th><th>Forecast for</th>${PCT.map(p => `<th>${p[1]}</th>`).join("")}<th>Starting from</th></tr></thead><tbody>${rows}</tbody>`;
+  })();
 
   const statRow = document.getElementById("risk-stat-row");
   MODEL_SERIES.forEach(m => {

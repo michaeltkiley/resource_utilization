@@ -23,6 +23,7 @@ from pathlib import Path
 
 import os
 import sys
+import pandas as pd
 import requests
 
 import risk_variants
@@ -174,6 +175,33 @@ def fetch_recessions() -> list[list[str]]:
     return bands
 
 
+def unemployment_outlook(pdfs: dict, monthly: list[tuple[str, float]]) -> dict:
+    """The distributions restated as unemployment-rate LEVELS: the model's starting quarterly-average rate plus each percentile of
+    the change, percentiles sorted as they are for the fitted density. monthly: (date, UNRATE) pairs, oldest first."""
+    rows = []
+    for label, h in pdfs.items():
+        for model, m in h["models"].items():
+            q = pd.Period(m["quarter"], freq="Q")
+            changes = sorted(m["quantiles"])
+            rows.append({
+                "model": model,
+                "horizon": label,
+                "start_date": quarter_to_date(m["quarter"]),
+                "start_rate": round(m["start_rate"], 2),
+                "months_in_start": sum(pd.Period(d[:7], freq="M").asfreq("Q") == q for d, _ in monthly),
+                "target_date": quarter_to_date(str(q + risk_variants.HORIZONS[label])),
+                "changes": [round(v, 4) for v in changes],
+                "levels": [round(m["start_rate"] + v, 4) for v in changes],
+            })
+    return {"latest": {"date": monthly[-1][0], "value": monthly[-1][1]}, "rows": rows}
+
+
+def fetch_unemployment() -> list[tuple[str, float]]:
+    reader = csv.reader(io.StringIO(fred_csv_text("UNRATE")))
+    next(reader)
+    return [(r[0], float(r[1])) for r in reader if len(r) == 2 and r[1] not in (".", "")]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cbo-file", default=None, help="defaults to the latest data/*_cbo_gap.csv")
@@ -279,6 +307,7 @@ def main():
         },
         "risk_latest_by_model": risk_latest_by_model,
         "risk_pdfs": risk_pdfs,
+        "risk_outlook": unemployment_outlook(variants["pdfs"], fetch_unemployment()),
     }
 
     template = (SCRIPT_DIR / "dashboard_template.html").read_text()
