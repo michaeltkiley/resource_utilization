@@ -140,6 +140,7 @@ def build(observables_path) -> dict:
         h_out = {
             "sample": [rows.index.min(), rows.index.max()],
             "n_obs": int(len(rows)),
+            "threshold": thresh,
             "unconditional": {"quantiles": uncond_vals, "fit": uncond_fit},
             "models": {},
         }
@@ -151,7 +152,8 @@ def build(observables_path) -> dict:
                 params = fit_quantile(rows, label, predictors, q)
                 vals.append(float(params["Intercept"] + X.loc[latest, predictors].dot(params[predictors])))
             fit = fit_skew_t(PDF_QUANTILES, vals)
-            h_out["models"][model] = {"quarter": latest, "quantiles": vals, "fit": fit}
+            h_out["models"][model] = {"quarter": latest, "quantiles": vals, "fit": fit,
+                                      "start_rate": float(X.loc[latest, "unrate"])}
 
         # Plot range spans every set of estimated percentiles plus a margin,
         # rather than the fitted densities' own tails: the skewed t can put
