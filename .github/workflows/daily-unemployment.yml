@@ -1,0 +1,48 @@
+name: Daily unemployment reading
+
+# Updates only the measured unemployment rate in docs/summary.json, which the site's home page reads, so a jobs report shows
+# the day it comes out instead of waiting for the next dashboard rebuild.
+
+on:
+  schedule:
+    # 14:47 UTC on weekdays (10:47am EDT / 9:47am EST), after FRED posts the 8:30am ET releases
+    - cron: "47 14 * * 1-5"
+  workflow_dispatch: {}
+
+concurrency:
+  group: update-resource-utilization   # never at the same time as the full rebuild
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Update the unemployment readings
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python3 scripts/04_refresh_unemployment.py
+
+      - name: Commit if they changed
+        run: |
+          git diff --quiet docs/summary.json && { echo "no change"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/summary.json
+          git commit -m "Update unemployment reading [skip ci]"
+          for i in 1 2 3 4 5; do
+            git push && break
+            git pull --rebase --autostash origin main
+          done
+          git push  # fails the step if every retry was rejected
