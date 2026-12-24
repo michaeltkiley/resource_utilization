@@ -1,0 +1,332 @@
+{
+ "schema": 1,
+ "tracker": "resource_utilization",
+ "run_time": "2026-12-24T18:32:48+00:00",
+ "status": "ok",
+ "code_version": null,
+ "measures": [
+  {
+   "id": "unemployment_rate",
+   "label": "Unemployment rate",
+   "value": 4.0,
+   "unit": "percent",
+   "reference_period": "2026-11",
+   "target_period": "2026-11",
+   "data_through": "2026-11",
+   "inputs_id": "1b2c5d3c327d164a",
+   "source": "official",
+   "provenance": "as_published",
+   "previous": {
+    "value": 4.1,
+    "period": "2026-10"
+   }
+  },
+  {
+   "id": "unemployment_rate_quarter",
+   "label": "Unemployment rate, quarterly average",
+   "value": 4.05,
+   "unit": "percent",
+   "reference_period": "2026-11",
+   "target_period": "2026Q4",
+   "data_through": "2026-11",
+   "inputs_id": "cf217b1cf321f567",
+   "source": "official",
+   "provenance": "as_published",
+   "months_in_quarter": 2
+  },
+  {
+   "id": "unrate_p50_1yr_full5",
+   "label": "Unemployment rate, 50th percentile, Full Model",
+   "value": 3.9977,
+   "unit": "percent",
+   "reference_period": "2026Q2",
+   "target_period": "2027Q2",
+   "data_through": "2026Q2",
+   "inputs_id": "ebc9e1ec2267c997",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p80_1yr_full5",
+   "label": "Unemployment rate, 80th percentile, Full Model",
+   "value": 4.2442,
+   "unit": "percent",
+   "reference_period": "2026Q2",
+   "target_period": "2027Q2",
+   "data_through": "2026Q2",
+   "inputs_id": "97f28a578ba42327",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p90_1yr_full5",
+   "label": "Unemployment rate, 90th percentile, Full Model",
+   "value": 4.9292,
+   "unit": "percent",
+   "reference_period": "2026Q2",
+   "target_period": "2027Q2",
+   "data_through": "2026Q2",
+   "inputs_id": "4a846cad4368e839",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p50_1yr_nocredit",
+   "label": "Unemployment rate, 50th percentile, Full Model ex. Credit",
+   "value": 3.8028,
+   "unit": "percent",
+   "reference_period": "2026Q4",
+   "target_period": "2027Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "557424545408787a",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p80_1yr_nocredit",
+   "label": "Unemployment rate, 80th percentile, Full Model ex. Credit",
+   "value": 4.3431,
+   "unit": "percent",
+   "reference_period": "2026Q4",
+   "target_period": "2027Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "b52ea1748a666599",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p90_1yr_nocredit",
+   "label": "Unemployment rate, 90th percentile, Full Model ex. Credit",
+   "value": 4.8722,
+   "unit": "percent",
+   "reference_period": "2026Q4",
+   "target_period": "2027Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "a0f4c568d547b8ea",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p50_3yr_full5",
+   "label": "Unemployment rate, 50th percentile, Full Model",
+   "value": 4.0029,
+   "unit": "percent",
+   "reference_period": "2026Q2",
+   "target_period": "2029Q2",
+   "data_through": "2026Q2",
+   "inputs_id": "09b1d09556f8f455",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p80_3yr_full5",
+   "label": "Unemployment rate, 80th percentile, Full Model",
+   "value": 4.4871,
+   "unit": "percent",
+   "reference_period": "2026Q2",
+   "target_period": "2029Q2",
+   "data_through": "2026Q2",
+   "inputs_id": "7db59a35f78273e4",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p90_3yr_full5",
+   "label": "Unemployment rate, 90th percentile, Full Model",
+   "value": 5.0122,
+   "unit": "percent",
+   "reference_period": "2026Q2",
+   "target_period": "2029Q2",
+   "data_through": "2026Q2",
+   "inputs_id": "7af4cfe6ba1c5ac4",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p50_3yr_nocredit",
+   "label": "Unemployment rate, 50th percentile, Full Model ex. Credit",
+   "value": 4.9944,
+   "unit": "percent",
+   "reference_period": "2026Q4",
+   "target_period": "2029Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "967e85dbba848d19",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p80_3yr_nocredit",
+   "label": "Unemployment rate, 80th percentile, Full Model ex. Credit",
+   "value": 5.8757,
+   "unit": "percent",
+   "reference_period": "2026Q4",
+   "target_period": "2029Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "f33eaa10dc35169e",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "unrate_p90_3yr_nocredit",
+   "label": "Unemployment rate, 90th percentile, Full Model ex. Credit",
+   "value": 6.5196,
+   "unit": "percent",
+   "reference_period": "2026Q4",
+   "target_period": "2029Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "3c40882e94eb5644",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "prob_sharp_rise_1yr_full5",
+   "label": "Chance unemployment rises 0.47 points or more, Full Model",
+   "value": 0.0217,
+   "unit": "probability",
+   "reference_period": "2026Q2",
+   "target_period": "2027Q2",
+   "data_through": "2026Q2",
+   "inputs_id": "a3b2cef9e6db7da7",
+   "source": "model",
+   "provenance": "as_published",
+   "previous": {
+    "value": 0.0481,
+    "period": "2025Q2"
+   },
+   "threshold_pp": 0.4667
+  },
+  {
+   "id": "prob_sharp_rise_1yr_nocredit",
+   "label": "Chance unemployment rises 0.47 points or more, Full Model ex. Credit",
+   "value": 0.0518,
+   "unit": "probability",
+   "reference_period": "2026Q4",
+   "target_period": "2027Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "57d1b3e1261f78d9",
+   "source": "model",
+   "provenance": "as_published",
+   "previous": {
+    "value": 0.1647,
+    "period": "2025Q4"
+   },
+   "threshold_pp": 0.4667
+  },
+  {
+   "id": "prob_sharp_rise_1yr_fin2",
+   "label": "Chance unemployment rises 0.47 points or more, Financial Model",
+   "value": 0.0421,
+   "unit": "probability",
+   "reference_period": "2026Q4",
+   "target_period": "2027Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "980c262897737800",
+   "source": "model",
+   "provenance": "as_published",
+   "previous": {
+    "value": 0.1862,
+    "period": "2025Q4"
+   },
+   "threshold_pp": 0.4667
+  },
+  {
+   "id": "prob_sharp_rise_3yr_full5",
+   "label": "Chance unemployment rises 1.87 points or more, Full Model",
+   "value": 0.0281,
+   "unit": "probability",
+   "reference_period": "2026Q2",
+   "target_period": "2029Q2",
+   "data_through": "2026Q2",
+   "inputs_id": "2a742bfe2c55f9ec",
+   "source": "model",
+   "provenance": "as_published",
+   "previous": {
+    "value": 0.0191,
+    "period": "2025Q2"
+   },
+   "threshold_pp": 1.8733
+  },
+  {
+   "id": "prob_sharp_rise_3yr_nocredit",
+   "label": "Chance unemployment rises 1.87 points or more, Full Model ex. Credit",
+   "value": 0.2997,
+   "unit": "probability",
+   "reference_period": "2026Q4",
+   "target_period": "2029Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "33355632b332960c",
+   "source": "model",
+   "provenance": "as_published",
+   "previous": {
+    "value": 0.2998,
+    "period": "2025Q4"
+   },
+   "threshold_pp": 1.8733
+  },
+  {
+   "id": "prob_sharp_rise_3yr_fin2",
+   "label": "Chance unemployment rises 1.87 points or more, Financial Model",
+   "value": 0.1728,
+   "unit": "probability",
+   "reference_period": "2026Q4",
+   "target_period": "2029Q4",
+   "data_through": "2026Q4",
+   "inputs_id": "d319e59f14616e22",
+   "source": "model",
+   "provenance": "as_published",
+   "previous": {
+    "value": 0.2596,
+    "period": "2025Q4"
+   },
+   "threshold_pp": 1.8733
+  },
+  {
+   "id": "output_gap_cbo",
+   "label": "Output gap, CBO",
+   "value": 1.9128,
+   "unit": "percent_of_potential",
+   "reference_period": "2026Q3",
+   "target_period": "2026Q3",
+   "data_through": "2026Q3",
+   "inputs_id": "e7f055729c2d8727",
+   "source": "official",
+   "provenance": "as_published"
+  },
+  {
+   "id": "output_gap_bn",
+   "label": "Output gap, Structural BN",
+   "value": -0.3769,
+   "unit": "percent_of_potential",
+   "reference_period": "2026Q3",
+   "target_period": "2026Q3",
+   "data_through": "2026Q3",
+   "inputs_id": "f721ca21978f3a81",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "output_gap_pf",
+   "label": "Output gap, Structural PF",
+   "value": -0.4425,
+   "unit": "percent_of_potential",
+   "reference_period": "2026Q3",
+   "target_period": "2026Q3",
+   "data_through": "2026Q3",
+   "inputs_id": "c334abab7e0d8bf1",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "output_gap_uc",
+   "label": "Output gap, Unobserved components",
+   "value": 1.1911,
+   "unit": "percent_of_potential",
+   "reference_period": "2026Q3",
+   "target_period": "2026Q3",
+   "data_through": "2026Q3",
+   "inputs_id": "fa391708595102e7",
+   "source": "model",
+   "provenance": "as_published"
+  }
+ ]
+}
