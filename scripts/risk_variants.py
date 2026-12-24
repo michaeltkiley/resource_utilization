@@ -172,6 +172,31 @@ def build(observables_path) -> dict:
     return {"series": series, "pdfs": pdfs, "full5_q80": full5_q80}
 
 
+def year_end_medians(observables_path, years, model="nocredit", q=0.50) -> dict:
+    """Median unemployment rate in the fourth quarter of each year, from the model's newest quarter: the same quantile regression
+    and sample rule as the h4/h12 exhibits, at whatever horizon reaches that quarter. Years already reached are left out."""
+    df = load_observables(observables_path)
+    predictors = MODELS[model]
+    X = df[predictors].dropna()
+    start = pd.Period(X.index[-1], freq="Q")
+    index = pd.PeriodIndex(df.index, freq="Q")
+    out = {}
+    for year in years:
+        h = (pd.Period(f"{year}Q4", freq="Q") - start).n
+        if h < 1:
+            continue
+        rate = pd.Series(df["unrate"].to_numpy(), index=index)
+        data = df.copy()
+        data["du"] = rate.reindex(index + h).to_numpy() - rate.to_numpy()
+        rows = data[FULL5_VARS + ["du"]].dropna()
+        t = pd.PeriodIndex(rows.index, freq="Q")
+        rows = rows.loc[~(t.astype(str).isin(COVID_EXCLUDE) | (t + h).astype(str).isin(COVID_EXCLUDE))]
+        params = smf.quantreg("du ~ " + " + ".join(predictors), rows).fit(q=q).params
+        change = params["Intercept"] + X.iloc[-1].dot(params[predictors])
+        out[str(year)] = {"value": float(X.iloc[-1]["unrate"] + change), "horizon": h, "start": str(start)}
+    return out
+
+
 def check_full5_matches(full5_q80: dict, upstream: dict, tol: float = 1e-3) -> list[str]:
     """Compare the mirrored full5 80th-percentile fit against upstream's
     magnitude series. upstream: {YYYYQN: {f"magnitude_full5_{label}": v}}.

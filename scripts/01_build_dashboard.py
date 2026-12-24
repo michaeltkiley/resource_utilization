@@ -197,6 +197,16 @@ def unemployment_outlook(pdfs: dict, monthly: list[tuple[str, float]]) -> dict:
             "previous": {"date": monthly[-2][0], "value": monthly[-2][1]}, "rows": rows}
 
 
+def last_q4_rate(monthly: list[tuple[str, float]]) -> dict | None:
+    """Average of the published months of the latest complete fourth quarter (one with December published)."""
+    decembers = [d[:4] for d, _ in monthly if d[5:7] == "12"]
+    if not decembers:
+        return None
+    year = decembers[-1]
+    values = [v for d, v in monthly if d[:4] == year and d[5:7] in ("10", "11", "12")]
+    return {"year": int(year), "value": sum(values) / len(values), "months": len(values)}
+
+
 def fetch_unemployment() -> list[tuple[str, float]]:
     reader = csv.reader(io.StringIO(fred_csv_text("UNRATE")))
     next(reader)
@@ -283,6 +293,7 @@ def main():
     }
 
     recessions = fetch_recessions()
+    monthly_unrate = fetch_unemployment()
 
     payload = {
         "run_date": f"{date.today():%Y%m%d}",
@@ -309,7 +320,10 @@ def main():
         },
         "risk_latest_by_model": risk_latest_by_model,
         "risk_pdfs": risk_pdfs,
-        "risk_outlook": unemployment_outlook(variants["pdfs"], fetch_unemployment()),
+        "risk_outlook": unemployment_outlook(variants["pdfs"], monthly_unrate),
+        # for the home page's calendar-year tables: this year and the two after, so they survive the turn of the year
+        "year_end_unrate": risk_variants.year_end_medians(risk_obs_path, range(date.today().year, date.today().year + 3)),
+        "last_q4_unrate": last_q4_rate(monthly_unrate),
     }
 
     template = (SCRIPT_DIR / "dashboard_template.html").read_text()
