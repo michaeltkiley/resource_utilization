@@ -51,11 +51,17 @@ jobs:
             --risk-file output_gap/unemployment_risk/outputs/unemployment_risk.csv \
             --risk-observables output_gap/unemployment_risk/data/observables.csv
 
+      - name: Write summary.json
+        id: summary
+        continue-on-error: true   # must not hold back the dashboard commit; the last step reports the failure
+        run: python3 scripts/03_write_summary.py
+
       - name: Commit and push docs/index.html
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/index.html
+          if [ -f docs/summary.json ]; then git add docs/summary.json; fi
           git diff --quiet --cached || git commit -m "Auto-update dashboard [skip ci]"
           for i in 1 2 3 4 5; do
             git push && break
@@ -70,3 +76,7 @@ jobs:
       # is what triggers GitHub's default failed-scheduled-workflow email.
       - name: Check CBO reference-year alignment
         run: python3 scripts/02_assert_cbo_alignment.py
+
+      - name: Fail if summary.json was not written
+        if: ${{ !cancelled() && steps.summary.outcome == 'failure' }}
+        run: exit 1
