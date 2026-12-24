@@ -47,6 +47,14 @@ def build(data, now):
         for i, pct in ((2, "p50"), (3, "p80"), (4, "p90")):
             out.append(measure(f"unrate_{pct}_{YEARS[h]}_{m}", f"Unemployment rate, {pct[1:]}th percentile, {MODEL_LABELS[m]}",
                                r["levels"][i], "percent", target, start, "model"))
+    for year, v in data.get("year_end_unrate", {}).items():
+        out.append(measure(f"unrate_p50_q4_{year}", f"Unemployment rate, median for {year} Q4, Full Model ex. Credit", v["value"],
+                           "percent", f"{year}Q4", v["start"], "model"))
+    done = data.get("last_q4_unrate")
+    if done:
+        entry = measure("unemployment_rate_q4", "Unemployment rate, latest full fourth quarter", done["value"], "percent",
+                        f"{done['year']}Q4", f"{done['year']}-12", "official")
+        out.append({**entry, "months_in_quarter": done["months"]})
     for h, years in YEARS.items():
         for m, label in MODEL_LABELS.items():
             date = data["risk_latest_by_model"][m]
