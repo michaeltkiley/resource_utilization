@@ -585,7 +585,7 @@
 
     <footer class="methodology">
       <div class="disclaimer">For informational purposes only. All downloads and calculations are the author&rsquo;s own and may contain errors &mdash; don&rsquo;t rely on this for decisions or conclusions. Verify independently with your own data and calculations before using it for any purpose. The analysis and views presented are the author&rsquo;s own and do not reflect the views of any institution with which he is affiliated.</div>
-      <div><b>Probability</b> &mdash; from a logistic regression: the modeled chance that the unemployment rate rises, over the given horizon, by more than its own historical 80th&#8209;percentile move (&#8776;&#190; point at 1 year, &#8776;2 points at 3 years) &mdash; roughly the size of move that has always accompanied a recession.</div>
+      <div><b>Probability</b> &mdash; from a logistic regression: the modeled chance that the unemployment rate rises, over the given horizon, by more than its own historical 80th&#8209;percentile move (currently <span id="threshold-h4">&mdash;</span> points at 1 year and <span id="threshold-h12">&mdash;</span> points at 3 years, recomputed each update) &mdash; roughly the size of move that has always accompanied a recession.</div>
       <div><b>Implied size</b> &mdash; from a quantile regression (80th percentile) on the same variables: not whether a large move happens, but how large it would be, in percentage points, at that percentile.</div>
       <div><b>Full Model</b> &mdash; unemployment rate, PCE inflation, growth in credit relative to GDP, the Baa corporate&#8209;bond spread, and the 10&#8209;year&#8209;Treasury&#8209;minus&#8209;fed&#8209;funds term spread.</div>
       <div><b>Full Model ex. Credit</b> &mdash; the Full Model without credit growth: unemployment rate, PCE inflation, corporate&#8209;bond spread, and term spread. Estimated on exactly the same quarters, with the same large&#8209;increase threshold, so it differs from the Full Model only by the credit variable. Because it doesn't need the lagging credit data, it runs through the same quarter as the Financial Model.</div>
@@ -1019,6 +1019,11 @@ function renderChart(svg, tooltip, dates, seriesData, opts) {
     if (priorIdx === null || values[priorIdx] === null || values[priorIdx] === undefined) return [];
     return [{ label: "vs. 1 yr ago", value: fmtProbDelta(values[lastIdx] - values[priorIdx]) }];
   }
+
+  // the "large increase" thresholds quoted in the methodology note
+  ["h4", "h12"].forEach(h => {
+    document.getElementById("threshold-" + h).textContent = DATA.risk_pdfs[h].threshold.toFixed(2);
+  });
 
   // ---- unemployment-rate levels implied by the distributions ----
   (function () {

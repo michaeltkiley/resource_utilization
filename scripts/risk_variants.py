@@ -140,6 +140,7 @@ def build(observables_path) -> dict:
         h_out = {
             "sample": [rows.index.min(), rows.index.max()],
             "n_obs": int(len(rows)),
+            "threshold": thresh,
             "unconditional": {"quantiles": uncond_vals, "fit": uncond_fit},
             "models": {},
         }

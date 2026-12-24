@@ -264,6 +264,7 @@ def main():
             "x": [round(v, 4) for v in h["x"]],
             "quantile_levels": risk_variants.PDF_QUANTILES,
             "sample": [quarter_to_date(q) for q in h["sample"]],
+            "threshold": round(h["threshold"], 4),
             "unconditional": {
                 "quantiles": [round(v, 4) for v in h["unconditional"]["quantiles"]],
                 "pdf": [round(v, 5) for v in h["unconditional"]["pdf"]],
